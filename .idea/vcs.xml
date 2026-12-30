@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/LOCATORS/FirstDayCapstoneProject" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/LOCATORS/e-commerce application" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/SmartShopperAutomation" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/SmartShopperAutomation_POM" vcs="Git" />
   </component>
 </project>
