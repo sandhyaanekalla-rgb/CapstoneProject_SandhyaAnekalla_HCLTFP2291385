@@ -34,4 +34,4 @@ mvn clean test
 ## Author
 **Sandhya Anekalla**
 
-GitHub: [sandhyaanekalla-rgb](https://github.com/sandhyaanekalla-rgb)
+
