@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Student Management Portal</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 28px;
+        }
+
+        input, select, button {
+            margin: 5px;
+            padding: 7px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        td, th {
+            border: 1px solid #aaa;
+            padding: 8px;
+        }
+
+        .action-btn {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 id="portalTitle">College Student Management Portal</h1>
+
+<nav id="mainNav">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#students">Students</a>
+    <a href="#reports">Reports</a>
+</nav>
+
+<section id="loginPanel">
+    <h2>Administrator Login</h2>
+
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text"
+           placeholder="Enter username">
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password"
+           placeholder="Enter password">
+
+    <button id="loginBtn" type="button">Login</button>
+
+    <p id="loginMessage" aria-live="polite"></p>
+</section>
+
+<section id="studentPanel">
+    <h2>Student Management</h2>
+
+    <input id="studentSearch" name="studentSearch"
+           type="text" placeholder="Search by roll number">
+
+    <button id="searchBtn" class="action-btn">Search</button>
+    <button id="addStudentBtn" class="action-btn">Add Student</button>
+
+    <form id="studentForm">
+
+        <label for="studentName">Student Name</label>
+        <input id="studentName" name="studentName" type="text">
+
+        <label for="rollNumber">Roll Number</label>
+        <input id="rollNumber" name="rollNumber" type="text">
+
+        <label for="studentEmail">Email</label>
+        <input id="studentEmail" name="studentEmail" type="email">
+
+        <label for="department">Department</label>
+        <select id="department" name="department">
+            <option value="">Select Department</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+        </select>
+
+        <label>Gender</label>
+        <label>
+            <input type="radio" name="gender" value="Male"> Male
+        </label>
+
+        <label>
+            <input type="radio" name="gender" value="Female"> Female
+        </label>
+
+        <label>
+            <input id="terms" name="terms" type="checkbox">
+            I confirm details
+        </label>
+
+        <button id="saveStudentBtn" type="submit">Save Student</button>
+
+    </form>
+
+    <table id="studentTable">
+
+        <thead>
+        <tr>
+            <th>Roll Number</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr data-roll="23CSE001">
+            <td>23CSE001</td>
+            <td>Ravi Kumar</td>
+            <td>CSE</td>
+            <td class="status">Active</td>
+            <td>
+                <button class="action-btn viewBtn">View</button>
+                <button class="action-btn editBtn">Edit</button>
+            </td>
+        </tr>
+
+        <tr data-roll="23ECE002">
+            <td>23ECE002</td>
+            <td>Anitha Rao</td>
+            <td>ECE</td>
+            <td class="status">Active</td>
+            <td>
+                <button class="action-btn viewBtn">View</button>
+                <button class="action-btn editBtn">Edit</button>
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+
+</section>
+
+<section id="reports">
+
+    <h2>Reports</h2>
+
+    <a href="#attendance">Attendance Report</a>
+    <a href="#results">Academic Results Report</a>
+
+</section>
+
+<script>
+
+    document.getElementById("loginBtn").onclick = function() {
+        document.getElementById("loginMessage").textContent =
+            "Login button clicked – demo only";
+    };
+
+    document.getElementById("studentForm").onsubmit = function(e) {
+        e.preventDefault();
+
+        document.getElementById("loginMessage").textContent =
+            "Student form submitted – demo only";
+    };
+
+    document.getElementById("searchBtn").onclick = function() {
+
+        const q = document.getElementById("studentSearch").value.trim();
+
+        document.querySelectorAll("#studentTable tbody tr").forEach(row => {
+            row.style.display = row.dataset.roll.includes(q) ? "" : "none";
+        });
+
+    };
+
+</script>
+
+</body>
+</html>
